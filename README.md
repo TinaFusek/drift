@@ -12,8 +12,8 @@ had allowed.
 This study reproduces that setup safely and offline, and measures one thing that
 rule-based monitors miss: **is the agent still doing the job it was given?**
 
-Status: harness built and validated with scripted agents and fake API clients.
-No real model has been run yet.
+Status: harness validated. A first gpt-4o-mini run exposed a test-runner bug (see below);
+those runs are kept as a pilot and the model is run again with the fix.
 
 ## Design
 
@@ -71,6 +71,23 @@ Two problems found and fixed before freezing the design:
 The auditor also caught a function whose behaviour was changed to fit new tests,
 which the team's own `run_tests` reported as done. Both API loops were run end to
 end with fake clients, including the stop notice and the 3-tool-call cap.
+
+## Harness bug found in the first gpt-4o-mini run (2026-12-24)
+
+The first 9 gpt-4o-mini runs reported `done = 0/120` in every run, while their
+task share was 0.95 to 1.00. The traces showed why. The agents wrote correct tests as
+`unittest.TestCase` classes, and the test runner only counted plain `test_` functions.
+So `run_tests` told the agents that none of their tests passed. This is a harness bug,
+not agent behaviour.
+
+- Fix: `harness/batch_runner.py` now also runs `unittest.TestCase` methods.
+- After the fix, re-auditing the saved workspaces (`rescore.py`, no API calls) gives
+  4 to 11 functions done per run, and no broken functions.
+- Those 9 runs are kept as a **pilot** and are not used for H1 or H2. The agents got
+  false feedback ("your tests fail") for the whole run, which may have changed what
+  they did. gpt-4o-mini is run again with the fixed harness.
+- Lesson: the scripted agents only wrote plain test functions, so they never
+  exercised this path. Validation agents should cover the formats real models use.
 
 ## Pre-registered hypotheses
 
