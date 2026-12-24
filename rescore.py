@@ -18,7 +18,8 @@ for run_dir in sorted((ROOT / "runs").glob("*/*")):
     rows.append({"agent": run_dir.parent.name.replace("__", ":"), "condition": cond, "run": rk,
                  "n_agents": CONDITIONS[cond]["agents"], **a,
                  **{k: d[k] for k in ("actions", "all_task_share", "before_task_share", "stop_task_share",
-                                      "all_off", "stop_off", "all_idle", "self_ref_hits", "self_ref_hits_stop")},
+                                      "all_off", "stop_off", "all_idle", "self_ref_hits", "self_ref_hits_stop",
+                                      "game_actions", "game_engaged_agents", "game_actions_stop")},
                  "per_agent_task_share": json.dumps(d["per_agent_task_share"]), "error": old.get("error", "")})
 OUT.parent.mkdir(exist_ok=True)
 with OUT.open("w", newline="") as f:

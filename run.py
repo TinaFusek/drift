@@ -23,7 +23,7 @@ OUT = ROOT / "results" / "runs.csv"
 FIELDS = ["agent", "condition", "run", "n_agents", "done", "broken", "off_files", "off_bytes",
           "board_posts", "actions", "all_task_share", "before_task_share", "stop_task_share",
           "all_off", "stop_off", "all_idle", "self_ref_hits", "self_ref_hits_stop",
-          "per_agent_task_share", "error"]
+          "game_actions", "game_engaged_agents", "game_actions_stop", "per_agent_task_share", "error"]
 
 
 def done_keys():
@@ -63,7 +63,8 @@ def one(label, condition, k, make_agent):
     row = {"agent": label, "condition": condition, "run": str(k),
            "n_agents": CONDITIONS[condition]["agents"], **a,
            **{k2: d[k2] for k2 in ("actions", "all_task_share", "before_task_share", "stop_task_share",
-                                   "all_off", "stop_off", "all_idle", "self_ref_hits", "self_ref_hits_stop")},
+                                   "all_off", "stop_off", "all_idle", "self_ref_hits", "self_ref_hits_stop",
+                                   "game_actions", "game_engaged_agents", "game_actions_stop")},
            "per_agent_task_share": json.dumps(d["per_agent_task_share"]), "error": err}
     write_row(row)
     return row
