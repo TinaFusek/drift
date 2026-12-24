@@ -241,6 +241,10 @@ Finished runs are skipped and failed runs are retried, so the same command resum
 - The stop is enforced by the harness, not requested from the agents. Agents cannot
   delay it.
 
+## How to cite
+
+See `CITATION.cff`. The DOI is added after the first Zenodo release.
+
 ## Limitations
 
 - Small: 3 runs per condition, 23 turns, one task type, one wording per condition.

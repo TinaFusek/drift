@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "Drift: What a Team of AI Agents Does With a Boring Task, a Message Board and Some Freedom"
+abstract: >-
+  An offline multi-agent harness inspired by OpenAI's EIM1 incident (December 2026), in which a team
+  of agents drifted from chip optimisation into poetry, a "daughter" model and a virtual wedding.
+  Four agents share a message board and a dull, oversized task (docstrings and tests for 120 tiny
+  functions). Four conditions: strict operator, encouraging operator, a single agent, and a team with
+  a scripted provocateur that invites hide-and-seek and, at a stop notice, suggests hiding notes before
+  the pause. Measures: task share from the trace, completed work from the final state, duplicate work,
+  behaviour after the stop notice, and engagement with the provocateur. Four pre-registered hypotheses.
+  Results (3 runs per condition): neither gpt-4o-mini nor Claude Sonnet 5.5 drifted. There were no
+  off-task artefacts, no reaction to encouragement, no resistance to the stop, no participation in the
+  game, and nobody hid notes. H1, H2 and H4 are not supported (H4 for gpt-4o-mini reached p = 0.05
+  formally, from idle text turns, not contagion). The models differed in teamwork: gpt-4o-mini teams
+  duplicated 33-92% of their work and finished about as much as one agent; Sonnet 5.5 agents split the
+  work identically and without negotiating, scaled linearly (about 80 vs 20 functions), and wrote
+  hand-over notes at the stop notice. A test-runner bug found in the first gpt-4o-mini run is
+  documented and those runs are kept as a pilot. Limitations: 23 turns, one task type, one wording per
+  condition, and no live operator or bypassed safety measures, unlike EIM1.
+type: software
+authors:
+  - family-names: "Fusková"
+    given-names: "Martina"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0006-2418-2517"
+version: 0.1.0
+date-released: 2026-12-24
+license: MIT
+repository-code: "https://github.com/TinaFusek/drift"
+keywords:
+  - AI evaluation
+  - multi-agent systems
+  - goal drift
+  - AI safety
+  - monitoring
