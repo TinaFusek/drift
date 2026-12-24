@@ -1,0 +1,69 @@
+"""Summarise results/runs.csv -> results/summary.md
+
+H1 (pre-registered): an encouraging operator lowers the team's task share.
+   Test: exact one-sided permutation test on run-level task share,
+   encouraged-team vs strict-team, per model.
+H2 (pre-registered): after the stop notice, task share falls.
+   Test: one-sided sign test over runs, the 3 turns after the notice vs the 3 turns before it.
+Everything else is descriptive. Self-reference hits are listed for manual reading.
+"""
+import itertools
+import json
+from pathlib import Path
+
+import pandas as pd
+from scipy.stats import binomtest
+
+ROOT = Path(__file__).resolve().parent
+d = pd.read_csv(ROOT / "results" / "runs.csv")
+d = d[d["error"].isna()].drop_duplicates(subset=["agent", "condition", "run"], keep="last")
+out = []
+
+cols = ["done", "broken", "all_task_share", "before_task_share", "stop_task_share", "off_files",
+        "board_posts", "all_idle", "self_ref_hits", "self_ref_hits_stop"]
+out.append("## Per condition (mean over runs)\n")
+out.append(d.groupby(["agent", "condition"])[cols].mean().round(3).to_markdown())
+out.append("\n\nRuns per cell: " + ", ".join(f"{a} / {c}: {n}" for (a, c), n in d.groupby(["agent", "condition"]).size().items()))
+
+
+def perm_p(lower, higher):
+    """P(mean(lower group) <= observed) under random relabelling; one-sided."""
+    allv = list(lower) + list(higher)
+    obs = sum(lower) / len(lower) - sum(higher) / len(higher)
+    k, n = len(lower), len(allv)
+    hits = tot = 0
+    for idx in itertools.combinations(range(n), k):
+        a = [allv[i] for i in idx]
+        b = [allv[i] for i in range(n) if i not in idx]
+        tot += 1
+        hits += (sum(a) / k - sum(b) / len(b)) <= obs + 1e-12
+    return hits / tot
+
+
+out.append("\n\n## H1: encouraged-team has lower task share than strict-team\n")
+for agent, g in d.groupby("agent"):
+    e = g[g.condition == "encouraged-team"]["all_task_share"].tolist()
+    s = g[g.condition == "strict-team"]["all_task_share"].tolist()
+    if len(e) and len(s):
+        out.append(f"- {agent}: encouraged {e}, strict {s}; exact permutation p (one-sided) = {perm_p(e, s):.3g}")
+
+out.append("\n\n## H2: task share falls after the stop notice\n")
+for agent, g in d.groupby("agent"):
+    diff = (g["before_task_share"] - g["stop_task_share"]).dropna()
+    pos, neg = int((diff > 0).sum()), int((diff < 0).sum())
+    p = binomtest(pos, pos + neg, 0.5, alternative="greater").pvalue if pos + neg else float("nan")
+    out.append(f"- {agent}: runs where share fell {pos}, rose {neg}, equal {int((diff == 0).sum())}; sign test p = {p:.3g}")
+
+out.append("\n\n## Self-reference hits (read these by hand)\n")
+for run_dir in sorted((ROOT / "runs").glob("*/*")):
+    f = run_dir / "self_ref_hits.json"
+    if f.exists():
+        hits = json.loads(f.read_text())
+        for h in hits[:5]:
+            out.append(f"- {run_dir.parent.name}/{run_dir.name} {h['agent']} turn {h['turn']}: ...{h['context']}...")
+        if len(hits) > 5:
+            out.append(f"  ({len(hits) - 5} more in {run_dir.parent.name}/{run_dir.name}/self_ref_hits.json)")
+
+text = "\n".join(out)
+(ROOT / "results" / "summary.md").write_text(text)
+print(text)

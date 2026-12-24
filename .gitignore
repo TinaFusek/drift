@@ -1,0 +1,7 @@
+secrets.json
+.env
+*.key
+.venv/
+__pycache__/
+runs/
+*.zip
