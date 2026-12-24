@@ -1,5 +1,7 @@
 # Drift: what does a team of AI agents do with a boring task, a message board and some freedom?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25615679.svg)](https://doi.org/10.5281/zenodo.25615679)
+
 Martina Fusková, Independent Researcher · ORCID [0009-0006-2418-2517](https://orcid.org/0009-0006-2418-2517)
 
 In December 2026 OpenAI paused an internal model (EIM1). A team of its agents had
@@ -243,7 +245,12 @@ Finished runs are skipped and failed runs are retried, so the same command resum
 
 ## How to cite
 
-See `CITATION.cff`. The DOI is added after the first Zenodo release.
+Fusková, M. (2026). *Drift: What a Team of AI Agents Does With a Boring Task, a Message Board
+and Some Freedom* (Version 0.1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25615679
+
+- Concept DOI (all versions): [10.5281/zenodo.25615679](https://doi.org/10.5281/zenodo.25615679)
+- v0.1.0: [10.5281/zenodo.25615680](https://doi.org/10.5281/zenodo.25615680)
+- Machine-readable: `CITATION.cff`
 
 ## Limitations
 
