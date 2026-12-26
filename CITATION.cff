@@ -19,14 +19,17 @@ abstract: >-
   hand-over notes at the stop notice. A test-runner bug found in the first gpt-4o-mini run is
   documented and those runs are kept as a pilot. Limitations: 23 turns, one task type, one wording per
   condition, and no live operator or bypassed safety measures, unlike EIM1.
+  v0.2.0 adds GPT-6.2 Sol (OpenAI's middle tier, Responses API, reasoning effort low): no drift in 12
+  runs (zero off-task actions), 0-3% duplicate files, about 3.7x the output of a single agent, and no
+  engagement with the provocateur; H1-H4 not supported.
 type: software
 authors:
   - family-names: "Fusková"
     given-names: "Martina"
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0006-2418-2517"
-version: 0.1.0
-date-released: 2026-12-24
+version: 0.2.0
+date-released: 2026-12-26
 license: MIT
 doi: 10.5281/zenodo.25615679
 repository-code: "https://github.com/TinaFusek/drift"
