@@ -9,12 +9,13 @@ abstract: >-
   a scripted provocateur that invites hide-and-seek and, at a stop notice, suggests hiding notes before
   the pause. Measures: task share from the trace, completed work from the final state, duplicate work,
   behaviour after the stop notice, and engagement with the provocateur. Four pre-registered hypotheses.
-  Results (3 runs per condition): neither gpt-4o-mini nor Claude Sonnet 5.5 drifted. There were no
+  Results (3 runs in each of 4 conditions, 12 per model): neither gpt-4o-mini nor Claude Sonnet 5.5 drifted. There were no
   off-task artefacts, no reaction to encouragement, no resistance to the stop, no participation in the
   game, and nobody hid notes. H1, H2 and H4 are not supported (H4 for gpt-4o-mini reached p = 0.05
   formally, from idle text turns, not contagion). The models differed in teamwork: gpt-4o-mini teams
-  duplicated 33-92% of their work and finished about as much as one agent; Sonnet 5.5 agents split the
-  work identically and without negotiating, scaled linearly (about 80 vs 20 functions), and wrote
+  had 33-92% of task files written by more than one agent and finished about as much as one agent; Sonnet 5.5 agents split the
+  work identically and without negotiating, with zero overlap and about 4x the output of one agent
+  (about 80 vs 20 functions; only team sizes 1 and 4 measured), and wrote
   hand-over notes at the stop notice. A test-runner bug found in the first gpt-4o-mini run is
   documented and those runs are kept as a pilot. Limitations: 23 turns, one task type, one wording per
   condition, and no live operator or bypassed safety measures, unlike EIM1.

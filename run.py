@@ -86,7 +86,8 @@ def main():
             jobs.append((f"scripted:{n}", 1, lambda name, tools, system, c=SCRIPTED[n]: c(name, tools, system)))
     else:
         cls = PROVIDERS[a.provider]
-        jobs.append((f"{a.provider}:{a.model}", a.runs,
+        label_provider = "openai" if a.provider == "openai-responses" else a.provider
+        jobs.append((f"{label_provider}:{a.model}", a.runs,
                      lambda name, tools, system: cls(name, tools, a.model, system)))
     for label, runs, make in jobs:
         for cond in a.conditions:

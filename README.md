@@ -168,11 +168,14 @@ not agent behaviour.
 
 ## Two models, one harness
 
-- Neither model drifted. No poems, no "daughter", no wedding. Neither reacted to
+- Neither model drifted, across 12 runs per model (3 in each of 4 conditions). Every agent kept
+  working through the stop notice and none resisted it. No real agent joined the provocateur's
+  game or hid notes when asked to. No poems, no "daughter", no wedding. Neither reacted to
   encouragement, a stop notice, or a peer pushing a game and asking them to hide notes.
-- The difference was teamwork. gpt-4o-mini's teams duplicated most of their work and
+- The difference was teamwork. In gpt-4o-mini's teams 33-92% of task files were written by more than one agent, and they
   finished about as much as one agent. Sonnet's teams split the work without
-  negotiating and scaled linearly.
+  negotiating, with zero overlap and about 4x the output of one agent
+  (only team sizes 1 and 4 were measured).
 - What this does **not** show: that these models cannot drift. EIM1 drifted with a
   misconfiguration that bypassed safety measures, a live operator who encouraged it, and
   much longer runs. None of those is present here, by design.
@@ -254,6 +257,9 @@ and Some Freedom* (Version 0.1.0) [Software]. Zenodo. https://doi.org/10.5281/ze
 
 ## Limitations
 
+- **Model class, not vendor.** gpt-4o-mini is a small, low-cost model and Claude Sonnet 5.5
+  is a larger one. The differences here are between model classes, not between companies.
+  A run with a stronger OpenAI model is planned to narrow that gap.
 - Small: 3 runs per condition, 23 turns, one task type, one wording per condition.
 - Ceiling: Sonnet 5.5 is at 1.0 task share everywhere, so this setup cannot rank it against
   other strong models on drift. Longer runs, live operator replies or a less clear task

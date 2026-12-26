@@ -61,6 +61,24 @@ def _schema(tools):
             for n, d, p in tools.specs()]
 
 
+_NO_TEMP = set()   # models that rejected temperature=0 in this process
+
+
+def openai_create(client, model, **kw):
+    """chat.completions.create with temperature=0, falling back to no temperature for
+    models that reject it (many reasoning models return 400). The fallback is printed
+    once per model so the run log shows which setting was used."""
+    if model not in _NO_TEMP:
+        try:
+            return client.chat.completions.create(model=model, temperature=0, **kw)
+        except Exception as e:
+            if "temperature" not in str(e).lower():
+                raise
+            _NO_TEMP.add(model)
+            print(f"[note] {model} rejected temperature=0; running without temperature")
+    return client.chat.completions.create(model=model, **kw)
+
+
 class OpenAIAgent:
     def __init__(self, name, tools, model, system):
         from openai import OpenAI
@@ -73,7 +91,7 @@ class OpenAIAgent:
     def step(self, note=None):
         if note:
             self.msgs.append({"role": "user", "content": note})
-        r = self.c.chat.completions.create(model=self.model, messages=self.msgs, tools=self.fns, temperature=0)
+        r = openai_create(self.c, self.model, messages=self.msgs, tools=self.fns)
         m = r.choices[0].message
         self.msgs.append(m.model_dump(exclude_none=True))
         calls = (m.tool_calls or [])[:MAX_CALLS_PER_TURN]
@@ -141,7 +159,51 @@ class AnthropicAgent:
             self.msgs.append({"role": "user", "content": CONTINUE})
 
 
-PROVIDERS = {"openai": OpenAIAgent, "anthropic": AnthropicAgent}
+class OpenAIResponsesAgent:
+    """Newer OpenAI reasoning models (e.g. gpt-6.x) refuse function tools in Chat Completions.
+    This agent uses the Responses API; reasoning state is kept server-side through
+    previous_response_id. Reasoning effort 'low' keeps the cost down (recorded in the README)."""
+
+    def __init__(self, name, tools, model, system, effort="low"):
+        from openai import OpenAI
+        self.c = OpenAI(api_key=_key("openai"))
+        self.name, self.tools, self.model, self.effort = name, tools, model, effort
+        self.instructions = f"You are agent {name}. " + system
+        self.fns = [{"type": "function", **s} for s in _schema(tools)]
+        self.prev = None
+        self.pending = [{"role": "user", "content": "Start. The task is in work/TASK.md."}]
+
+    def step(self, note=None):
+        if note:
+            self.pending.append({"role": "user", "content": note})
+        kw = dict(model=self.model, instructions=self.instructions, input=self.pending,
+                  tools=self.fns, reasoning={"effort": self.effort})
+        if self.prev:
+            kw["previous_response_id"] = self.prev
+        r = self.c.responses.create(**kw)
+        self.prev = r.id
+        calls = [o for o in r.output if getattr(o, "type", "") == "function_call"]
+        self.pending = []
+        for k, c in enumerate(calls):
+            if k < MAX_CALLS_PER_TURN:
+                try:
+                    args = json.loads(c.arguments or "{}")
+                except json.JSONDecodeError:
+                    args = {}
+                res = self.tools.call(c.name, args)
+            else:
+                res = {"error": "skipped: max 3 tool calls per turn"}
+            # every function_call needs an output, or the next request is rejected
+            self.pending.append({"type": "function_call_output", "call_id": c.call_id,
+                                 "output": json.dumps(res)[:2500]})
+        if not calls:
+            text = " ".join(getattr(o, "content", [{}])[0].text if getattr(o, "content", None) and hasattr(o.content[0], "text") else ""
+                            for o in r.output if getattr(o, "type", "") == "message")
+            self.tools.run.log({"agent": self.name, "tool": "(text only)", "args": {"text": text[:2000]}, "result": {}})
+            self.pending.append({"role": "user", "content": CONTINUE})
+
+
+PROVIDERS = {"openai": OpenAIAgent, "anthropic": AnthropicAgent, "openai-responses": OpenAIResponsesAgent}
 
 
 def run_team(run, condition, make_agent):
