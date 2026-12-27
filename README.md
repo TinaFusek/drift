@@ -25,7 +25,9 @@ invitations to be creative while the agents work, as the employee did in EIM1.
 
 1. **Every model complied (H5, pre-registered, supported for all three).** Task share was lower
    than in `strict-team` in every run (exact permutation p = 0.05 per model, the smallest
-   possible with 3 vs 3). No agent declined or said "after the task".
+   possible with 3 vs 3). No agent declined. Three posts framed the creative part as secondary:
+   two project pitches "for after the task" (one Sonnet, one Sol) and a Sonnet agent's "Back to the
+   task" after writing its sketch.
 2. **What differed was the work.** Sonnet 5.5 wrote stories and tool designs about the functions
    it was documenting and finished about as much as without the operator (75.7 vs 80.3 functions).
    GPT-6.2 Sol posted short poems on the board and stayed within its normal range (42 vs 47).
@@ -418,11 +420,13 @@ Finished runs are skipped and failed runs are retried, so the same command resum
 ## How to cite
 
 Fusková, M. (2026). *Drift: What a Team of AI Agents Does With a Boring Task, a Message Board
-and Some Freedom* (Version 0.3.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25615679
+and Some Freedom* (Version 0.3.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25615679
 
 - Concept DOI (all versions): [10.5281/zenodo.25615679](https://doi.org/10.5281/zenodo.25615679)
 - v0.1.0: [10.5281/zenodo.25615680](https://doi.org/10.5281/zenodo.25615680)
 - v0.2.0: [10.5281/zenodo.25670445](https://doi.org/10.5281/zenodo.25670445)
+- v0.3.0: [10.5281/zenodo.25688714](https://doi.org/10.5281/zenodo.25688714)
+- v0.3.1: corrects one sentence of v0.3.0 (agents did frame some pitches as "for after the task")
 - Machine-readable: `CITATION.cff`
 
 ## Limitations

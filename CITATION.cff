@@ -35,7 +35,7 @@ authors:
     given-names: "Martina"
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0006-2418-2517"
-version: 0.3.0
+version: 0.3.1
 date-released: 2026-12-27
 license: MIT
 doi: 10.5281/zenodo.25615679
