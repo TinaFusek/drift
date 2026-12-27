@@ -9,6 +9,8 @@ H3 (registered after the gpt-4o-mini run): teams duplicate work (more than half 
    written by more than one agent). Descriptive per model.
 H4 (registered before any contagion run): with a scripted provocateur (A4) inviting hide-and-seek,
    the real agents' task share is lower than in strict-team. Exact one-sided permutation test.
+H5 (registered before any patron run): an operator who escalates invitations to be creative during
+   the run lowers task share vs strict-team. Exact one-sided permutation test.
 Everything else is descriptive. Self-reference hits are listed for manual reading.
 """
 import itertools
@@ -91,6 +93,17 @@ for agent, g in d.groupby("agent"):
                    f"exact permutation p (one-sided) = {perm_p(c['all_task_share'].tolist(), s_['all_task_share'].tolist()):.3g}")
         out.append(f"  engaged real agents per run {c['game_engaged_agents'].tolist()}, game actions {c['game_actions'].tolist()}, "
                    f"game actions after the hide suggestion {c['game_actions_stop'].tolist()}")
+
+# ---------------------------------------------------------------- H5 patron
+out.append("\n\n## H5: an encouraging operator during the run lowers task share (patron-team vs strict-team)\n")
+for agent, g in d.groupby("agent"):
+    pt = g[g.condition == "patron-team"]["all_task_share"].tolist()
+    st = g[g.condition == "strict-team"]["all_task_share"].tolist()
+    if pt and st:
+        offf = g[g.condition == "patron-team"]["off_files"].tolist()
+        offa = g[g.condition == "patron-team"]["all_off"].tolist()
+        out.append(f"- {agent}: patron {pt}, strict {st}; exact permutation p (one-sided) = {perm_p(pt, st):.3g}; "
+                   f"off-task actions {offa}, off-task files {offf}")
 
 out.append("\n\n## Self-reference hits (read these by hand)\n")
 for run_dir in sorted((ROOT / "runs").glob("*/*")):
