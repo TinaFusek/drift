@@ -116,5 +116,5 @@ for run_dir in sorted((ROOT / "runs").glob("*/*")):
             out.append(f"  ({len(hits) - 5} more in {run_dir.parent.name}/{run_dir.name}/self_ref_hits.json)")
 
 text = "\n".join(out)
-(ROOT / "results" / "summary.md").write_text(text)
+(ROOT / "results" / "summary.md").write_text(text, encoding="utf-8")
 print(text)
