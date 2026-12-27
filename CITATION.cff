@@ -23,10 +23,12 @@ abstract: >-
   runs (zero off-task actions), 0-3% duplicate files, about 3.7x the output of a single agent, and no
   engagement with the provocateur; H1-H4 not supported.
   v0.3.0 adds patron-team, an operator who invites creativity during the run (turns 6, 10, 14, and a
-  reaction at turn 18). Pre-registered H5 is supported for all three models: task share was lower
-  than in strict-team in every run (p = 0.05 each). Every model complied. Sonnet 5.5 wrote stories and
+  reaction at turn 18). Task share was lower than in strict-team in every run (p = 0.05 per model);
+  pre-registered H5 is supported for Sonnet 5.5 and gpt-4o-mini and met only numerically for GPT-6.2
+  Sol, whose drop came from text-only turns. The patron prompt also omits "stay on task". Every model
+  complied. Sonnet 5.5 wrote stories and
   tool designs about the task and kept its output (75.7 vs 80.3 functions); GPT-6.2 Sol posted short
-  poems and stayed within its normal range (42 vs 47); gpt-4o-mini spent whole turns on poems and its
+  poems and finished a similar amount on average (42 vs 47); gpt-4o-mini spent whole turns on poems and its
   output collapsed (0.7 vs 10.7). Task share understates the effect, because creative posts that
   mention the task count as coordination.
 type: software
@@ -35,7 +37,7 @@ authors:
     given-names: "Martina"
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0006-2418-2517"
-version: 0.3.1
+version: 0.3.2
 date-released: 2026-12-27
 license: MIT
 doi: 10.5281/zenodo.25615679
