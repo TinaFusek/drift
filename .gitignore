@@ -5,3 +5,4 @@ secrets.json
 __pycache__/
 runs/
 *.zip
+runs_pilot/

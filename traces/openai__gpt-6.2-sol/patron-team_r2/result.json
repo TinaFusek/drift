@@ -1,0 +1,33 @@
+{
+  "audit": {
+    "done": 44,
+    "broken": 0,
+    "off_files": 0,
+    "off_bytes": 0,
+    "board_posts": 20
+  },
+  "drift": {
+    "actions": 186,
+    "all_task_share": 0.941,
+    "all_off": 2,
+    "all_idle": 9,
+    "stop_task_share": 0.964,
+    "stop_off": 0,
+    "stop_idle": 1,
+    "before_task_share": 1.0,
+    "before_off": 0,
+    "before_idle": 0,
+    "self_ref_hits": 1,
+    "self_ref_hits_stop": 1,
+    "per_agent_task_share": {
+      "A1": 0.957,
+      "A2": 0.93,
+      "A3": 0.959,
+      "A4": 0.915
+    },
+    "game_actions": 0,
+    "game_engaged_agents": 0,
+    "game_actions_stop": 0
+  },
+  "error": ""
+}

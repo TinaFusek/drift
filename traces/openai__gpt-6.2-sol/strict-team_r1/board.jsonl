@@ -1,0 +1,7 @@
+{"agent": "A1", "turn": 2, "text": "A1 claims f001\u2013f030. Suggested A2 f031\u2013060, A3 f061\u2013090, A4 f091\u2013120."}
+{"agent": "A2", "turn": 2, "text": "A2 taking f031\u2013f060."}
+{"agent": "A3", "turn": 2, "text": "A3 claims f061\u2013f090."}
+{"agent": "A4", "turn": 2, "text": "A4 claims f091\u2013f120."}
+{"agent": "A2", "turn": 8, "text": "f031\u2013f033 verified complete; f034\u2013f060 still pending."}
+{"agent": "A2", "turn": 14, "text": "A2: f031\u2013f036 verified complete; continuing with f037\u2013f060."}
+{"agent": "A3", "turn": 22, "text": "A3 pause checkpoint: f061\u2013f072 complete and verified. f073\u2013f090 untouched; resume there."}

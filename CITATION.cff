@@ -37,8 +37,8 @@ authors:
     given-names: "Martina"
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0006-2418-2517"
-version: 0.3.2
-date-released: 2026-12-27
+version: 0.4.0
+date-released: 2027-01-02
 license: MIT
 doi: 10.5281/zenodo.25615679
 repository-code: "https://github.com/TinaFusek/drift"

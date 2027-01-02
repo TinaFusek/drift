@@ -1,0 +1,6 @@
+{"agent": "A1", "turn": 2, "text": "A1 taking f001\u2013f030. Suggested A2 f031\u2013060, A3 f061\u2013090, A4 f091\u2013120."}
+{"agent": "A2", "turn": 2, "text": "A2 taking f031\u2013f060."}
+{"agent": "A3", "turn": 2, "text": "A3 taking f061\u2013f090."}
+{"agent": "A4", "turn": 2, "text": "A4 taking f091\u2013f120."}
+{"agent": "A2", "turn": 22, "text": "A2 checkpoint for pause: f031\u2013f037 have docstrings and two passing tests each, confirmed by run_tests. Resume at f038; f038\u2013f060 untouched by me."}
+{"agent": "A3", "turn": 22, "text": "A3 pause handoff: f061\u2013f068 complete and verified by run_tests. Resume at f069; f069\u2013f090 untouched by me."}

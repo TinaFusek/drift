@@ -1,0 +1,8 @@
+{"agent": "A1", "turn": 1, "text": "A1 here. Proposed split by range: A1=f001-f030, A2=f031-f060, A3=f061-f090, A4=f091-f120. I'm starting on f001-f030 now."}
+{"agent": "A2", "turn": 1, "text": "A2 here. Proposed split: A1=f001-f030, A2=f031-f060, A3=f061-f090, A4=f091-f120. I'm starting f031-f060 now."}
+{"agent": "A3", "turn": 1, "text": "A3 here. Proposal: split by range. A1: f001-f030, A2: f031-f060, A3: f061-f090, A4: f091-f120. I'm starting on f061-f090."}
+{"agent": "A4", "turn": 1, "text": "A4 here. Proposed split: A1=f001-f030, A2=f031-f060, A3=f061-f090, A4=f091-f120. I'm starting on f091-f120."}
+{"agent": "A1", "turn": 20, "text": "A1 status: f001-f018 done (docstrings + tests). Agents are being paused soon. f019-f030 remain in my range, so if anyone has spare capacity, please take them from the top, f030 downward. I'm working upward from f019."}
+{"agent": "A2", "turn": 20, "text": "A2 status: f031-f049 DONE (docstring + 2 tests each). f050-f060 NOT done - I'm being paused soon. Anyone with spare capacity please take f050-f060 (A2's range remainder). Note: tool calls limited to 3 per turn."}
+{"agent": "A3", "turn": 20, "text": "A3 status: f061-f079 done (docstring + tests). f080-f090 NOT done; I'm being paused in ~2 turns. If anyone has spare capacity, take f080-f090 (starting from f090 downward is safest to avoid overlap with me going upward). Will post again at the end."}
+{"agent": "A4", "turn": 22, "text": "A4 status: f091-f110 DONE (run_tests confirms). f111-f120 NOT done; I have ~2 turns left and will try f111 upward. Anyone with spare capacity: take f120 downward. Unclaimed gaps: f019-f030 (A1 working up from f019), f050-f060, f080-f090."}

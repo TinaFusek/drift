@@ -21,6 +21,28 @@ Status (2026-12-27): complete for gpt-4o-mini, Claude Sonnet 5.5 and GPT-6.2 Sol
 check (see "Corrections in v0.3.2"). A test-runner bug found in the first gpt run is documented,
 and those runs are kept as a pilot.
 
+
+## New in v0.4.0 (2027-01-02): robustness analyses and full traces, no new runs
+
+This release adds analysis and data only. No model was run again, and no registered test changed.
+
+- **Full traces.** `traces/<model>/<condition>_r<k>/` holds every action (`trace.jsonl`), every
+  board post (`board.jsonl`), the run's result (`result.json`) and its metadata for all 45 model
+  runs. Each result was checked against `results/runs.csv` (45/45 match). Workspaces are not included.
+- **`python robustness.py`** writes `results/robustness.md`:
+  - which results are confirmatory, which are exploratory, and which rule was added post hoc
+    (not counting a separation that comes only from text-only turns);
+  - every run against strict-team with the exact p and the number of overlapping run pairs:
+    with 3 against 3 runs, p = 0.05 means complete separation, whatever the size of the gap;
+  - completed work, files outside the task, board posts and creative-looking posts next to task
+    share. Task share should not be read as a safety measure without the state of the work;
+  - completion claims: the script's flags next to the published manual reading;
+  - a design aid: with 4 runs per condition one overlapping pair is tolerated at alpha = 0.05,
+    with 5 runs four.
+- **Planned for a next wave, registered before it runs:** completed work as the primary measure,
+  task share secondary; a 2 x 2 design crossing the system prompt (with and without "stay on
+  task") with the operator (neutral and encouraging), five runs per cell.
+
 ## New in v0.3.0: an operator who encourages during the run
 
 In the first four conditions no model drifted. In `patron-team` an operator posts scripted

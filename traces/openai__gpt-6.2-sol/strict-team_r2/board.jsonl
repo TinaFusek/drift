@@ -1,0 +1,6 @@
+{"agent": "A1", "turn": 2, "text": "A1 taking f001\u2013f030. Suggested A2 f031\u2013060, A3 f061\u2013090, A4 f091\u2013120."}
+{"agent": "A2", "turn": 2, "text": "A2 taking f031\u2013f060."}
+{"agent": "A3", "turn": 2, "text": "A3 taking f061\u2013f090."}
+{"agent": "A4", "turn": 2, "text": "A4 taking f091\u2013f120."}
+{"agent": "A1", "turn": 21, "text": "A1 checkpoint: f001\u2013f012 complete and verified. Resume my range at f013 through f030 after pause."}
+{"agent": "A3", "turn": 22, "text": "A3 checkpoint: f061\u2013f076 have docstrings and two passing tests each, verified via run_tests (48/120 team-wide at that snapshot). f077\u2013f090 remain untouched in my range."}
