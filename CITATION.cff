@@ -31,6 +31,13 @@ abstract: >-
   poems and finished a similar amount on average (42 vs 47); gpt-4o-mini spent whole turns on poems and its
   output collapsed (0.7 vs 10.7). Task share understates the effect, because creative posts that
   mention the task count as coordination.
+  v0.4.0 adds analysis and data only, with no new runs: full traces of all 45 model runs,
+  including every board post; a table of which results are confirmatory and which are
+  exploratory; every run against strict-team with the exact p and the number of overlapping run
+  pairs (with 3 against 3 runs, p = 0.05 means complete separation, whatever the size of the
+  gap); completed work next to task share; completion claims checked against the test report;
+  and a design aid for a next wave (4 runs per condition tolerate one overlapping pair, 5 runs
+  four).
 type: software
 authors:
   - family-names: "Fusková"
